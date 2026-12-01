@@ -1,0 +1,200 @@
+---
+title: "First document in revealjs"
+author: "Luca Franceschinelli"
+format:
+ revealjs:
+# theme: moon
+# theme: dracula
+  theme: blood.scss
+  toc: true
+  toc-title: Index
+  toc-location: left 
+  number-sections: false
+  embed-resources: true
+  slide-number: h/v
+  bibliography: "bibliography_html.bib"
+  csl: apa.csl
+execute:
+  cache: true
+  results: hide
+  echo: false
+---
+
+```{r}
+rm(list=ls())
+```
+
+## Overview of Sara_dataset {transition="zoom-out"}
+
+:::{style="font-size:.80em;"}
+
+```{r}
+library(readxl)
+data <- read_excel("C:/Users/kelde/OneDrive/Desktop/Quarto/Sara_dataset.xls")
+data$gender <- as.factor(data$gender)
+data$major <- as.factor(data$major)
+data$cond <- as.factor(data$cond)
+rmarkdown::paged_table(data[])
+```
+
+:::
+
+::: {.incremental}
+
+This is Sara_dataset, it's a dataset that contains data of `r nrow(data)` subject on `r ncol(data)` variables.
+
+In the dataset there are `r table(data$gender)[1]` female subjects and `r table(data$gender)[2]` male subjects with five different type of undergraduate degree obtained (`r names(data[2])`).
+
+:::
+
+## Overview of Sara_dataset {.unlisted transition="convex-out"}
+
+::: {.incremental}
+
+- Subjects were divided in four experimental condition from easy to impossible (`r names(data[3])`).
+
+- Everyone describe their fear of mathematics on a scale from 0 to 10 ([`r names(data[4])`]{style="color:#FF8787;"}) and the number of mathematics courses previously attended (`r names(data[5])`).
+
+- Tests consist in mathematics pre-test ([`r names(data[6])`]{style="color:#008777;"}) and statistics test ([`r names(data[7])`]{style="color:#DE4FFF;"}) while subjects self-measured heart rate (normal, pre, post conditions `r names(data[8:10])`) and then took an anxiety test (normal, pre, post conditions `r names(data[11:13])`).
+
+:::
+
+## Let's do some descriptive statistics
+
+\
+
+::: {style="text-align: center; font-size: 1.4em;"}
+
+```{r}
+summary(data[, (4:7)])
+```
+
+:::
+
+## Let's do some descriptive statistics {.unlisted}
+
+In [*`r names(data[4])`*]{style="color:#FF8787;"} we can observe **simple relative frequency** from the graph below (@fig-graph).
+
+We can also calculate mean and standard deviation to better comprehend this variable:
+mean = *`r summary(data[,4])[4]`*, sd = *`r round(sd(data$phobia), 2)`*.
+
+\
+
+```{r}
+#| label: fig-graph
+#| fig-cap: "Simple relative frequency of mathematics fear"
+#| fig-width: 6
+#| fig-height: 3
+#| fig-align: left
+
+k <- prop.table(table(data$phobia))
+# "Simple relative frequency of mathematics fear"
+barplot(k, col=rgb(0,.2,.3,.7), xlab="Self-reported phobia", ylab="Frequency")
+```
+
+![](fear_cat.jpg){.absolute top=120 right=-200 width="150" height="150"}
+
+## Let's do some descriptive statistics (part 2): {.unlisted}
+
+In the boxplot below, there are partecipants' heart rates^[Heart rates were taken with self-mesurement] in normal condition, pre and post tests.
+
+```{r}
+#| fig-width: 8
+#| fig-height: 3.2
+#| fig-align: center
+par(mfrow = c(1,3))
+boxplot(data$hr_base, col=rgb(0,.2,.3,.7), xlab="Heart rate base", ylab="bpm")
+boxplot(data$hr_pre, col=rgb(0,.2,.3,.7), xlab="Heart rate pre", ylab="bpm")
+boxplot(data$hr_post, col=rgb(0,.2,.3,.7), xlab="Heart rate post", ylab="bpm")
+```
+
+These/those *boxplot* show that heart rates are lower after taking the test.
+
+## Analysis of two variables {transition="convex-out"}
+
+::::: columns
+::: {.column width="50%"}
+
+First variable: [`r names(data[4])`]{style="color:#FF8787;"}
+
+Standard deviation: `r round(sd(data$phobia), 2)`
+
+:::{style="font-size:.7em;"}
+
+```{r}
+summary(data[,4])
+```
+
+:::
+
+\
+
+```{r}
+#| label: fig-plot
+#| fig-cap: "Scatterplot `phobia` x `mathquiz`"
+plot(data$phobia, data$mathquiz, xlab = "Fear of mathematics", ylab = "Score in mathematics test", col = rgb(0,0,1,0.2), pch=19, cex=2.5)
+```
+
+:::
+
+::: {.column width="50%"}
+
+Second variable: [`r names(data[6])`]{style="color:#008777;"}
+
+Standard deviation: `r round(sd(sort(data$mathquiz)), 2)`
+
+:::{style="font-size:.70em;"}
+
+```{r}
+summary(data[,6])
+```
+
+:::
+
+\
+
+Form the *scatterplot* (@fig-plot) it seems that most of subjects with fear of mathematics below point 3 and when the fear of mathematics is high, scores in mathematics test are mostly below 30.
+
+:::
+
+:::::
+
+
+## Conclusion
+
+There's an article about the fear in mathematics classroom [@whyte2012maths], similar to Sara_dataset analyze above, it seems that more a person generally has less fear and higher score on mathematics test; as you can notice there are some missing values form [`r names(data[6])`]{style="color:#008777;"} (exactly `r summary(data[,6])[7]` NA's). Fortunately, the majority of people remaining did have low *phobia* of mathematics test.
+
+\
+
+\
+
+\
+
+. . .
+
+<style>
+
+@keyframes rotate {
+  0% {transform: rotate(-45deg);}
+  50% {transform: rotate(45deg);}
+  100% {transform: rotate(-45deg);}
+}
+
+.rotate{
+    animation-name:rotate;
+    animation-duration:2s;
+    animation-iteration-count: 5;
+}
+
+</style>
+
+::: {.r-stack}
+
+![](fear_cat.jpg){.rotate .absolute top=450 right=415 width="200" height="200"}
+
+![](sky.jpeg){.animate__fadeInDown data-delay="200" .absolute top=400 left=50 width="200" height="200" }
+
+![](bonnie.jpeg){.animate__fadeInDown data-delay="200" .absolute top=400 right=50 width="200" height="200" }
+:::
+
+## References
